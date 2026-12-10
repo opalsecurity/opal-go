@@ -34,6 +34,8 @@ type RequestComment struct {
 	UserEmail *string `json:"user_email,omitempty"`
 	// The content of the comment.
 	Comment string `json:"comment"`
+	// The service user that posted the comment for `user_id` through an integration, using `acting_user_id`. Unset when the user commented directly.
+	PostedViaUserId *string `json:"posted_via_user_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -220,6 +222,38 @@ func (o *RequestComment) SetComment(v string) {
 	o.Comment = v
 }
 
+// GetPostedViaUserId returns the PostedViaUserId field value if set, zero value otherwise.
+func (o *RequestComment) GetPostedViaUserId() string {
+	if o == nil || IsNil(o.PostedViaUserId) {
+		var ret string
+		return ret
+	}
+	return *o.PostedViaUserId
+}
+
+// GetPostedViaUserIdOk returns a tuple with the PostedViaUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RequestComment) GetPostedViaUserIdOk() (*string, bool) {
+	if o == nil || IsNil(o.PostedViaUserId) {
+		return nil, false
+	}
+	return o.PostedViaUserId, true
+}
+
+// HasPostedViaUserId returns a boolean if a field has been set.
+func (o *RequestComment) HasPostedViaUserId() bool {
+	if o != nil && !IsNil(o.PostedViaUserId) {
+		return true
+	}
+
+	return false
+}
+
+// SetPostedViaUserId gets a reference to the given string and assigns it to the PostedViaUserId field.
+func (o *RequestComment) SetPostedViaUserId(v string) {
+	o.PostedViaUserId = &v
+}
+
 func (o RequestComment) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -240,6 +274,9 @@ func (o RequestComment) ToMap() (map[string]interface{}, error) {
 		toSerialize["user_email"] = o.UserEmail
 	}
 	toSerialize["comment"] = o.Comment
+	if !IsNil(o.PostedViaUserId) {
+		toSerialize["posted_via_user_id"] = o.PostedViaUserId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -292,6 +329,7 @@ func (o *RequestComment) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "user_full_name")
 		delete(additionalProperties, "user_email")
 		delete(additionalProperties, "comment")
+		delete(additionalProperties, "posted_via_user_id")
 		o.AdditionalProperties = additionalProperties
 	}
 
