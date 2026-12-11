@@ -27,6 +27,8 @@ type RequestReviewer struct {
 	FullName *string `json:"full_name,omitempty"`
 	// The status of this reviewer's review
 	Status string `json:"status"`
+	// The service user that sent this reviewer's decision through an integration, using `acting_user_id`. Unset when the reviewer decided directly.
+	DecidedViaUserId *string `json:"decided_via_user_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -131,6 +133,38 @@ func (o *RequestReviewer) SetStatus(v string) {
 	o.Status = v
 }
 
+// GetDecidedViaUserId returns the DecidedViaUserId field value if set, zero value otherwise.
+func (o *RequestReviewer) GetDecidedViaUserId() string {
+	if o == nil || IsNil(o.DecidedViaUserId) {
+		var ret string
+		return ret
+	}
+	return *o.DecidedViaUserId
+}
+
+// GetDecidedViaUserIdOk returns a tuple with the DecidedViaUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RequestReviewer) GetDecidedViaUserIdOk() (*string, bool) {
+	if o == nil || IsNil(o.DecidedViaUserId) {
+		return nil, false
+	}
+	return o.DecidedViaUserId, true
+}
+
+// HasDecidedViaUserId returns a boolean if a field has been set.
+func (o *RequestReviewer) HasDecidedViaUserId() bool {
+	if o != nil && !IsNil(o.DecidedViaUserId) {
+		return true
+	}
+
+	return false
+}
+
+// SetDecidedViaUserId gets a reference to the given string and assigns it to the DecidedViaUserId field.
+func (o *RequestReviewer) SetDecidedViaUserId(v string) {
+	o.DecidedViaUserId = &v
+}
+
 func (o RequestReviewer) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -146,6 +180,9 @@ func (o RequestReviewer) ToMap() (map[string]interface{}, error) {
 		toSerialize["full_name"] = o.FullName
 	}
 	toSerialize["status"] = o.Status
+	if !IsNil(o.DecidedViaUserId) {
+		toSerialize["decided_via_user_id"] = o.DecidedViaUserId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -193,6 +230,7 @@ func (o *RequestReviewer) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "id")
 		delete(additionalProperties, "full_name")
 		delete(additionalProperties, "status")
+		delete(additionalProperties, "decided_via_user_id")
 		o.AdditionalProperties = additionalProperties
 	}
 
