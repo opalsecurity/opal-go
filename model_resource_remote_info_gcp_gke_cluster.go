@@ -23,6 +23,10 @@ var _ MappedNullable = &ResourceRemoteInfoGcpGkeCluster{}
 type ResourceRemoteInfoGcpGkeCluster struct {
 	// The name of the GKE cluster.
 	ClusterName string `json:"cluster_name"`
+	// The id of the project the cluster is in.
+	ProjectId string `json:"project_id"`
+	// The region or zone of the cluster.
+	Location string `json:"location"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,9 +36,11 @@ type _ResourceRemoteInfoGcpGkeCluster ResourceRemoteInfoGcpGkeCluster
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewResourceRemoteInfoGcpGkeCluster(clusterName string) *ResourceRemoteInfoGcpGkeCluster {
+func NewResourceRemoteInfoGcpGkeCluster(clusterName string, projectId string, location string) *ResourceRemoteInfoGcpGkeCluster {
 	this := ResourceRemoteInfoGcpGkeCluster{}
 	this.ClusterName = clusterName
+	this.ProjectId = projectId
+	this.Location = location
 	return &this
 }
 
@@ -70,6 +76,54 @@ func (o *ResourceRemoteInfoGcpGkeCluster) SetClusterName(v string) {
 	o.ClusterName = v
 }
 
+// GetProjectId returns the ProjectId field value
+func (o *ResourceRemoteInfoGcpGkeCluster) GetProjectId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.ProjectId
+}
+
+// GetProjectIdOk returns a tuple with the ProjectId field value
+// and a boolean to check if the value has been set.
+func (o *ResourceRemoteInfoGcpGkeCluster) GetProjectIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.ProjectId, true
+}
+
+// SetProjectId sets field value
+func (o *ResourceRemoteInfoGcpGkeCluster) SetProjectId(v string) {
+	o.ProjectId = v
+}
+
+// GetLocation returns the Location field value
+func (o *ResourceRemoteInfoGcpGkeCluster) GetLocation() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.Location
+}
+
+// GetLocationOk returns a tuple with the Location field value
+// and a boolean to check if the value has been set.
+func (o *ResourceRemoteInfoGcpGkeCluster) GetLocationOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Location, true
+}
+
+// SetLocation sets field value
+func (o *ResourceRemoteInfoGcpGkeCluster) SetLocation(v string) {
+	o.Location = v
+}
+
 func (o ResourceRemoteInfoGcpGkeCluster) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -81,6 +135,8 @@ func (o ResourceRemoteInfoGcpGkeCluster) MarshalJSON() ([]byte, error) {
 func (o ResourceRemoteInfoGcpGkeCluster) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["cluster_name"] = o.ClusterName
+	toSerialize["project_id"] = o.ProjectId
+	toSerialize["location"] = o.Location
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -95,6 +151,8 @@ func (o *ResourceRemoteInfoGcpGkeCluster) UnmarshalJSON(data []byte) (err error)
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"cluster_name",
+		"project_id",
+		"location",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -125,6 +183,8 @@ func (o *ResourceRemoteInfoGcpGkeCluster) UnmarshalJSON(data []byte) (err error)
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "cluster_name")
+		delete(additionalProperties, "project_id")
+		delete(additionalProperties, "location")
 		o.AdditionalProperties = additionalProperties
 	}
 
