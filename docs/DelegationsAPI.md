@@ -8,6 +8,7 @@ Method | HTTP request | Description
 [**DeleteDelegation**](DelegationsAPI.md#DeleteDelegation) | **Delete** /delegations/{delegation_id} | 
 [**GetDelegation**](DelegationsAPI.md#GetDelegation) | **Get** /delegations/{delegation_id} | Get delegation by ID
 [**GetDelegations**](DelegationsAPI.md#GetDelegations) | **Get** /delegations | Get delegations
+[**UpdateDelegation**](DelegationsAPI.md#UpdateDelegation) | **Patch** /delegations/{delegation_id} | 
 
 
 
@@ -281,6 +282,78 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## UpdateDelegation
+
+> Delegation UpdateDelegation(ctx, delegationId).UpdateDelegationRequest(updateDelegationRequest).Execute()
+
+
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/opalsecurity/opal-go"
+)
+
+func main() {
+	delegationId := "32acc112-21ff-4669-91c2-21e27683eaa1" // string | The ID of the delegation to update.
+	updateDelegationRequest := *openapiclient.NewUpdateDelegationRequest() // UpdateDelegationRequest | 
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.DelegationsAPI.UpdateDelegation(context.Background(), delegationId).UpdateDelegationRequest(updateDelegationRequest).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `DelegationsAPI.UpdateDelegation``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `UpdateDelegation`: Delegation
+	fmt.Fprintf(os.Stdout, "Response from `DelegationsAPI.UpdateDelegation`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**delegationId** | **string** | The ID of the delegation to update. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiUpdateDelegationRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **updateDelegationRequest** | [**UpdateDelegationRequest**](UpdateDelegationRequest.md) |  | 
+
+### Return type
+
+[**Delegation**](Delegation.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
