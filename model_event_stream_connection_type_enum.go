@@ -22,11 +22,15 @@ type EventStreamConnectionTypeEnum string
 // List of EventStreamConnectionTypeEnum
 const (
 	EVENTSTREAMCONNECTIONTYPEENUM_WEBHOOK EventStreamConnectionTypeEnum = "WEBHOOK"
+	EVENTSTREAMCONNECTIONTYPEENUM_AWS_S3 EventStreamConnectionTypeEnum = "AWS_S3"
+	EVENTSTREAMCONNECTIONTYPEENUM_AWS_SQS EventStreamConnectionTypeEnum = "AWS_SQS"
 )
 
 // All allowed values of EventStreamConnectionTypeEnum enum
 var AllowedEventStreamConnectionTypeEnumEnumValues = []EventStreamConnectionTypeEnum{
 	"WEBHOOK",
+	"AWS_S3",
+	"AWS_SQS",
 }
 
 func (v *EventStreamConnectionTypeEnum) UnmarshalJSON(src []byte) error {
