@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **Enabled** | Pointer to **bool** | Whether the event stream should be enabled. | [optional] 
 **WebhookUrl** | Pointer to **string** | Updated webhook URL. | [optional] 
 **Credentials** | Pointer to [**WebhookCredentials**](WebhookCredentials.md) |  | [optional] 
+**S3** | Pointer to [**S3Destination**](S3Destination.md) |  | [optional] 
+**Sqs** | Pointer to [**SQSDestination**](SQSDestination.md) |  | [optional] 
 
 ## Methods
 
@@ -127,6 +129,56 @@ SetCredentials sets Credentials field to given value.
 `func (o *UpdateEventStreamInfo) HasCredentials() bool`
 
 HasCredentials returns a boolean if a field has been set.
+
+### GetS3
+
+`func (o *UpdateEventStreamInfo) GetS3() S3Destination`
+
+GetS3 returns the S3 field if non-nil, zero value otherwise.
+
+### GetS3Ok
+
+`func (o *UpdateEventStreamInfo) GetS3Ok() (*S3Destination, bool)`
+
+GetS3Ok returns a tuple with the S3 field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetS3
+
+`func (o *UpdateEventStreamInfo) SetS3(v S3Destination)`
+
+SetS3 sets S3 field to given value.
+
+### HasS3
+
+`func (o *UpdateEventStreamInfo) HasS3() bool`
+
+HasS3 returns a boolean if a field has been set.
+
+### GetSqs
+
+`func (o *UpdateEventStreamInfo) GetSqs() SQSDestination`
+
+GetSqs returns the Sqs field if non-nil, zero value otherwise.
+
+### GetSqsOk
+
+`func (o *UpdateEventStreamInfo) GetSqsOk() (*SQSDestination, bool)`
+
+GetSqsOk returns a tuple with the Sqs field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetSqs
+
+`func (o *UpdateEventStreamInfo) SetSqs(v SQSDestination)`
+
+SetSqs sets Sqs field to given value.
+
+### HasSqs
+
+`func (o *UpdateEventStreamInfo) HasSqs() bool`
+
+HasSqs returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
