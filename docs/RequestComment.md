@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **UserFullName** | Pointer to **string** | The user&#39;s full name. | [optional] 
 **UserEmail** | Pointer to **string** | The user&#39;s email address. | [optional] 
 **Comment** | **string** | The content of the comment. | 
+**PostedViaUserId** | Pointer to **string** | The service user that posted the comment for &#x60;user_id&#x60; through an integration, using &#x60;acting_user_id&#x60;. Unset when the user commented directly. | [optional] 
 
 ## Methods
 
@@ -159,6 +160,31 @@ and a boolean to check if the value has been set.
 
 SetComment sets Comment field to given value.
 
+
+### GetPostedViaUserId
+
+`func (o *RequestComment) GetPostedViaUserId() string`
+
+GetPostedViaUserId returns the PostedViaUserId field if non-nil, zero value otherwise.
+
+### GetPostedViaUserIdOk
+
+`func (o *RequestComment) GetPostedViaUserIdOk() (*string, bool)`
+
+GetPostedViaUserIdOk returns a tuple with the PostedViaUserId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetPostedViaUserId
+
+`func (o *RequestComment) SetPostedViaUserId(v string)`
+
+SetPostedViaUserId sets PostedViaUserId field to given value.
+
+### HasPostedViaUserId
+
+`func (o *RequestComment) HasPostedViaUserId() bool`
+
+HasPostedViaUserId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
