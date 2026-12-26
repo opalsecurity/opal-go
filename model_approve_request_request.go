@@ -21,9 +21,13 @@ var _ MappedNullable = &ApproveRequestRequest{}
 
 // ApproveRequestRequest struct for ApproveRequestRequest
 type ApproveRequestRequest struct {
+	// Approve as this Opal user instead of the caller. Only for service users an admin has allowed to act for users, in organizations with the feature enabled. The user must be active in the identity provider and be a reviewer on the request's current stage and not the request's target; the decision counts as theirs. Requests that require MFA to approve, and ADMIN level, are rejected.
+	ActingUserId *string `json:"acting_user_id,omitempty"`
 	Level RequestApprovalEnum `json:"level"`
 	// Optional comment for the approval
 	Comment *string `json:"comment,omitempty"`
+	// The request's `revision` when you loaded it. If the requester has edited the request since, the approval fails with 409 and nothing is approved. Omit it to approve whatever the current version is.
+	ExpectedRevision *int32 `json:"expected_revision,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -45,6 +49,38 @@ func NewApproveRequestRequest(level RequestApprovalEnum) *ApproveRequestRequest 
 func NewApproveRequestRequestWithDefaults() *ApproveRequestRequest {
 	this := ApproveRequestRequest{}
 	return &this
+}
+
+// GetActingUserId returns the ActingUserId field value if set, zero value otherwise.
+func (o *ApproveRequestRequest) GetActingUserId() string {
+	if o == nil || IsNil(o.ActingUserId) {
+		var ret string
+		return ret
+	}
+	return *o.ActingUserId
+}
+
+// GetActingUserIdOk returns a tuple with the ActingUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApproveRequestRequest) GetActingUserIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ActingUserId) {
+		return nil, false
+	}
+	return o.ActingUserId, true
+}
+
+// HasActingUserId returns a boolean if a field has been set.
+func (o *ApproveRequestRequest) HasActingUserId() bool {
+	if o != nil && !IsNil(o.ActingUserId) {
+		return true
+	}
+
+	return false
+}
+
+// SetActingUserId gets a reference to the given string and assigns it to the ActingUserId field.
+func (o *ApproveRequestRequest) SetActingUserId(v string) {
+	o.ActingUserId = &v
 }
 
 // GetLevel returns the Level field value
@@ -103,6 +139,38 @@ func (o *ApproveRequestRequest) SetComment(v string) {
 	o.Comment = &v
 }
 
+// GetExpectedRevision returns the ExpectedRevision field value if set, zero value otherwise.
+func (o *ApproveRequestRequest) GetExpectedRevision() int32 {
+	if o == nil || IsNil(o.ExpectedRevision) {
+		var ret int32
+		return ret
+	}
+	return *o.ExpectedRevision
+}
+
+// GetExpectedRevisionOk returns a tuple with the ExpectedRevision field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApproveRequestRequest) GetExpectedRevisionOk() (*int32, bool) {
+	if o == nil || IsNil(o.ExpectedRevision) {
+		return nil, false
+	}
+	return o.ExpectedRevision, true
+}
+
+// HasExpectedRevision returns a boolean if a field has been set.
+func (o *ApproveRequestRequest) HasExpectedRevision() bool {
+	if o != nil && !IsNil(o.ExpectedRevision) {
+		return true
+	}
+
+	return false
+}
+
+// SetExpectedRevision gets a reference to the given int32 and assigns it to the ExpectedRevision field.
+func (o *ApproveRequestRequest) SetExpectedRevision(v int32) {
+	o.ExpectedRevision = &v
+}
+
 func (o ApproveRequestRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -113,9 +181,15 @@ func (o ApproveRequestRequest) MarshalJSON() ([]byte, error) {
 
 func (o ApproveRequestRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.ActingUserId) {
+		toSerialize["acting_user_id"] = o.ActingUserId
+	}
 	toSerialize["level"] = o.Level
 	if !IsNil(o.Comment) {
 		toSerialize["comment"] = o.Comment
+	}
+	if !IsNil(o.ExpectedRevision) {
+		toSerialize["expected_revision"] = o.ExpectedRevision
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -160,8 +234,10 @@ func (o *ApproveRequestRequest) UnmarshalJSON(data []byte) (err error) {
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
+		delete(additionalProperties, "acting_user_id")
 		delete(additionalProperties, "level")
 		delete(additionalProperties, "comment")
+		delete(additionalProperties, "expected_revision")
 		o.AdditionalProperties = additionalProperties
 	}
 
