@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **Id** | **string** | The unique identifier of the reviewer | 
 **FullName** | Pointer to **string** | The user&#39;s full name. | [optional] 
 **Status** | **string** | The status of this reviewer&#39;s review | 
+**DecidedViaUserId** | Pointer to **string** | The service user that sent this reviewer&#39;s decision through an integration, using &#x60;acting_user_id&#x60;. Unset when the reviewer decided directly. | [optional] 
 
 ## Methods
 
@@ -91,6 +92,31 @@ and a boolean to check if the value has been set.
 
 SetStatus sets Status field to given value.
 
+
+### GetDecidedViaUserId
+
+`func (o *RequestReviewer) GetDecidedViaUserId() string`
+
+GetDecidedViaUserId returns the DecidedViaUserId field if non-nil, zero value otherwise.
+
+### GetDecidedViaUserIdOk
+
+`func (o *RequestReviewer) GetDecidedViaUserIdOk() (*string, bool)`
+
+GetDecidedViaUserIdOk returns a tuple with the DecidedViaUserId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetDecidedViaUserId
+
+`func (o *RequestReviewer) SetDecidedViaUserId(v string)`
+
+SetDecidedViaUserId sets DecidedViaUserId field to given value.
+
+### HasDecidedViaUserId
+
+`func (o *RequestReviewer) HasDecidedViaUserId() bool`
+
+HasDecidedViaUserId returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
