@@ -145,7 +145,7 @@ func (r ApiGetAccessRuleRequest) Execute() (*AccessRule, *http.Response, error) 
 }
 
 /*
-GetAccessRule Method for GetAccessRule
+GetAccessRule Get access rule by ID
 
 Returns a list of access rule config given the group_id of the access rule.
 
