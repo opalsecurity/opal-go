@@ -39,6 +39,12 @@ type Event struct {
 	ApiTokenName *string `json:"api_token_name,omitempty"`
 	// The preview of the API token used to create the event.
 	ApiTokenPreview *string `json:"api_token_preview,omitempty"`
+	// Set when the actor, a service user, passed `acting_user_id` to say it acted for this person in an integration. Opal records this as the service user's claim and does not verify it; `actor_user_id` is always the identity that authenticated.
+	ActingUserId *string `json:"acting_user_id,omitempty"`
+	// The name of the acting user.
+	ActingUserName *string `json:"acting_user_name,omitempty"`
+	// The email of the acting user.
+	ActingUserEmail *string `json:"acting_user_email,omitempty"`
 	SubEvents []SubEvent `json:"sub_events,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -317,6 +323,102 @@ func (o *Event) SetApiTokenPreview(v string) {
 	o.ApiTokenPreview = &v
 }
 
+// GetActingUserId returns the ActingUserId field value if set, zero value otherwise.
+func (o *Event) GetActingUserId() string {
+	if o == nil || IsNil(o.ActingUserId) {
+		var ret string
+		return ret
+	}
+	return *o.ActingUserId
+}
+
+// GetActingUserIdOk returns a tuple with the ActingUserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Event) GetActingUserIdOk() (*string, bool) {
+	if o == nil || IsNil(o.ActingUserId) {
+		return nil, false
+	}
+	return o.ActingUserId, true
+}
+
+// HasActingUserId returns a boolean if a field has been set.
+func (o *Event) HasActingUserId() bool {
+	if o != nil && !IsNil(o.ActingUserId) {
+		return true
+	}
+
+	return false
+}
+
+// SetActingUserId gets a reference to the given string and assigns it to the ActingUserId field.
+func (o *Event) SetActingUserId(v string) {
+	o.ActingUserId = &v
+}
+
+// GetActingUserName returns the ActingUserName field value if set, zero value otherwise.
+func (o *Event) GetActingUserName() string {
+	if o == nil || IsNil(o.ActingUserName) {
+		var ret string
+		return ret
+	}
+	return *o.ActingUserName
+}
+
+// GetActingUserNameOk returns a tuple with the ActingUserName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Event) GetActingUserNameOk() (*string, bool) {
+	if o == nil || IsNil(o.ActingUserName) {
+		return nil, false
+	}
+	return o.ActingUserName, true
+}
+
+// HasActingUserName returns a boolean if a field has been set.
+func (o *Event) HasActingUserName() bool {
+	if o != nil && !IsNil(o.ActingUserName) {
+		return true
+	}
+
+	return false
+}
+
+// SetActingUserName gets a reference to the given string and assigns it to the ActingUserName field.
+func (o *Event) SetActingUserName(v string) {
+	o.ActingUserName = &v
+}
+
+// GetActingUserEmail returns the ActingUserEmail field value if set, zero value otherwise.
+func (o *Event) GetActingUserEmail() string {
+	if o == nil || IsNil(o.ActingUserEmail) {
+		var ret string
+		return ret
+	}
+	return *o.ActingUserEmail
+}
+
+// GetActingUserEmailOk returns a tuple with the ActingUserEmail field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Event) GetActingUserEmailOk() (*string, bool) {
+	if o == nil || IsNil(o.ActingUserEmail) {
+		return nil, false
+	}
+	return o.ActingUserEmail, true
+}
+
+// HasActingUserEmail returns a boolean if a field has been set.
+func (o *Event) HasActingUserEmail() bool {
+	if o != nil && !IsNil(o.ActingUserEmail) {
+		return true
+	}
+
+	return false
+}
+
+// SetActingUserEmail gets a reference to the given string and assigns it to the ActingUserEmail field.
+func (o *Event) SetActingUserEmail(v string) {
+	o.ActingUserEmail = &v
+}
+
 // GetSubEvents returns the SubEvents field value if set, zero value otherwise.
 func (o *Event) GetSubEvents() []SubEvent {
 	if o == nil || IsNil(o.SubEvents) {
@@ -378,6 +480,15 @@ func (o Event) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.ApiTokenPreview) {
 		toSerialize["api_token_preview"] = o.ApiTokenPreview
 	}
+	if !IsNil(o.ActingUserId) {
+		toSerialize["acting_user_id"] = o.ActingUserId
+	}
+	if !IsNil(o.ActingUserName) {
+		toSerialize["acting_user_name"] = o.ActingUserName
+	}
+	if !IsNil(o.ActingUserEmail) {
+		toSerialize["acting_user_email"] = o.ActingUserEmail
+	}
 	if !IsNil(o.SubEvents) {
 		toSerialize["sub_events"] = o.SubEvents
 	}
@@ -437,6 +548,9 @@ func (o *Event) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "actor_ip_address")
 		delete(additionalProperties, "api_token_name")
 		delete(additionalProperties, "api_token_preview")
+		delete(additionalProperties, "acting_user_id")
+		delete(additionalProperties, "acting_user_name")
+		delete(additionalProperties, "acting_user_email")
 		delete(additionalProperties, "sub_events")
 		o.AdditionalProperties = additionalProperties
 	}

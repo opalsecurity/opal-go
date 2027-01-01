@@ -29,6 +29,8 @@ type EventStreamConnection struct {
 	// The webhook URL, present when connection_type is WEBHOOK.
 	WebhookUrl *string `json:"webhook_url,omitempty"`
 	Credentials *WebhookCredentials `json:"credentials,omitempty"`
+	S3 *S3Destination `json:"s3,omitempty"`
+	Sqs *SQSDestination `json:"sqs,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -190,6 +192,70 @@ func (o *EventStreamConnection) SetCredentials(v WebhookCredentials) {
 	o.Credentials = &v
 }
 
+// GetS3 returns the S3 field value if set, zero value otherwise.
+func (o *EventStreamConnection) GetS3() S3Destination {
+	if o == nil || IsNil(o.S3) {
+		var ret S3Destination
+		return ret
+	}
+	return *o.S3
+}
+
+// GetS3Ok returns a tuple with the S3 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventStreamConnection) GetS3Ok() (*S3Destination, bool) {
+	if o == nil || IsNil(o.S3) {
+		return nil, false
+	}
+	return o.S3, true
+}
+
+// HasS3 returns a boolean if a field has been set.
+func (o *EventStreamConnection) HasS3() bool {
+	if o != nil && !IsNil(o.S3) {
+		return true
+	}
+
+	return false
+}
+
+// SetS3 gets a reference to the given S3Destination and assigns it to the S3 field.
+func (o *EventStreamConnection) SetS3(v S3Destination) {
+	o.S3 = &v
+}
+
+// GetSqs returns the Sqs field value if set, zero value otherwise.
+func (o *EventStreamConnection) GetSqs() SQSDestination {
+	if o == nil || IsNil(o.Sqs) {
+		var ret SQSDestination
+		return ret
+	}
+	return *o.Sqs
+}
+
+// GetSqsOk returns a tuple with the Sqs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EventStreamConnection) GetSqsOk() (*SQSDestination, bool) {
+	if o == nil || IsNil(o.Sqs) {
+		return nil, false
+	}
+	return o.Sqs, true
+}
+
+// HasSqs returns a boolean if a field has been set.
+func (o *EventStreamConnection) HasSqs() bool {
+	if o != nil && !IsNil(o.Sqs) {
+		return true
+	}
+
+	return false
+}
+
+// SetSqs gets a reference to the given SQSDestination and assigns it to the Sqs field.
+func (o *EventStreamConnection) SetSqs(v SQSDestination) {
+	o.Sqs = &v
+}
+
 func (o EventStreamConnection) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -208,6 +274,12 @@ func (o EventStreamConnection) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Credentials) {
 		toSerialize["credentials"] = o.Credentials
+	}
+	if !IsNil(o.S3) {
+		toSerialize["s3"] = o.S3
+	}
+	if !IsNil(o.Sqs) {
+		toSerialize["sqs"] = o.Sqs
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -259,6 +331,8 @@ func (o *EventStreamConnection) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "webhook_url")
 		delete(additionalProperties, "credentials")
+		delete(additionalProperties, "s3")
+		delete(additionalProperties, "sqs")
 		o.AdditionalProperties = additionalProperties
 	}
 

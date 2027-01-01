@@ -13,6 +13,9 @@ Name | Type | Description | Notes
 **ActorIpAddress** | Pointer to **string** | The IP address of the event actor. | [optional] 
 **ApiTokenName** | Pointer to **string** | The name of the API token used to create the event. | [optional] 
 **ApiTokenPreview** | Pointer to **string** | The preview of the API token used to create the event. | [optional] 
+**ActingUserId** | Pointer to **string** | Set when the actor, a service user, passed &#x60;acting_user_id&#x60; to say it acted for this person in an integration. Opal records this as the service user&#39;s claim and does not verify it; &#x60;actor_user_id&#x60; is always the identity that authenticated. | [optional] 
+**ActingUserName** | Pointer to **string** | The name of the acting user. | [optional] 
+**ActingUserEmail** | Pointer to **string** | The email of the acting user. | [optional] 
 **SubEvents** | Pointer to [**[]SubEvent**](SubEvent.md) |  | [optional] 
 
 ## Methods
@@ -243,6 +246,81 @@ SetApiTokenPreview sets ApiTokenPreview field to given value.
 `func (o *Event) HasApiTokenPreview() bool`
 
 HasApiTokenPreview returns a boolean if a field has been set.
+
+### GetActingUserId
+
+`func (o *Event) GetActingUserId() string`
+
+GetActingUserId returns the ActingUserId field if non-nil, zero value otherwise.
+
+### GetActingUserIdOk
+
+`func (o *Event) GetActingUserIdOk() (*string, bool)`
+
+GetActingUserIdOk returns a tuple with the ActingUserId field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActingUserId
+
+`func (o *Event) SetActingUserId(v string)`
+
+SetActingUserId sets ActingUserId field to given value.
+
+### HasActingUserId
+
+`func (o *Event) HasActingUserId() bool`
+
+HasActingUserId returns a boolean if a field has been set.
+
+### GetActingUserName
+
+`func (o *Event) GetActingUserName() string`
+
+GetActingUserName returns the ActingUserName field if non-nil, zero value otherwise.
+
+### GetActingUserNameOk
+
+`func (o *Event) GetActingUserNameOk() (*string, bool)`
+
+GetActingUserNameOk returns a tuple with the ActingUserName field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActingUserName
+
+`func (o *Event) SetActingUserName(v string)`
+
+SetActingUserName sets ActingUserName field to given value.
+
+### HasActingUserName
+
+`func (o *Event) HasActingUserName() bool`
+
+HasActingUserName returns a boolean if a field has been set.
+
+### GetActingUserEmail
+
+`func (o *Event) GetActingUserEmail() string`
+
+GetActingUserEmail returns the ActingUserEmail field if non-nil, zero value otherwise.
+
+### GetActingUserEmailOk
+
+`func (o *Event) GetActingUserEmailOk() (*string, bool)`
+
+GetActingUserEmailOk returns a tuple with the ActingUserEmail field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetActingUserEmail
+
+`func (o *Event) SetActingUserEmail(v string)`
+
+SetActingUserEmail sets ActingUserEmail field to given value.
+
+### HasActingUserEmail
+
+`func (o *Event) HasActingUserEmail() bool`
+
+HasActingUserEmail returns a boolean if a field has been set.
 
 ### GetSubEvents
 
